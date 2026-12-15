@@ -107,8 +107,13 @@
 		document.documentElement.classList.add('f-' + fontSize);
 	}
 
-	const useSystemFont = localStorage.getItem('useSystemFont');
-	if (useSystemFont) {
+	// [custom] A missing preference defaults to enabled. Preserve explicit opt-outs ('f').
+	let useSystemFont = localStorage.getItem('useSystemFont');
+	if (useSystemFont == null) {
+		useSystemFont = 't';
+		localStorage.setItem('useSystemFont', useSystemFont);
+	}
+	if (useSystemFont === 't') {
 		document.documentElement.classList.add('useSystemFont');
 	}
 
